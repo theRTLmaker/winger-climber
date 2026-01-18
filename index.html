@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wing Ladder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app">
+
+    <div class="stage" id="stage">
+      <img class="wing" src="assets/wing.png" alt="wing" />
+
+      <!-- Heat regions (top to bottom) -->
+      <div class="heat-bands" aria-hidden="true">
+        <div class="band hottest"><span>hottest</span></div>
+        <div class="band really"><span>really high</span></div>
+        <div class="band high"><span>high</span></div>
+        <div class="band medium"><span>medium</span></div>
+      </div>
+
+      <!-- Avatars layer -->
+      <div id="avatars"></div>
+    </div>
+
+    <div class="panel">
+      <h1>Wing Ladder</h1>
+      <div class="subtle">Click +wing as people survive. Reload-safe.</div>
+
+      <hr />
+
+      <h2>Ranking</h2>
+      <div id="ranking"></div>
+
+      <hr />
+
+      <h2>Controls</h2>
+      <div id="controls"></div>
+
+      <hr />
+
+      <button id="reset">Reset all to 0</button>
+    </div>
+
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
