@@ -1,21 +1,17 @@
 :root{
   --bg: #0b0c10;
   --panel: #14161a;
-  --panel2: #0f1114;
   --text: #f1f1f1;
-  --muted: rgba(255,255,255,0.72);
 
-  /* Tier colors (arcade-y) */
-  --c-medium:  #2bdc89; /* green */
-  --c-high:    #ffd54a; /* yellow */
-  --c-really:  #ff7a3d; /* orange */
-  --c-hottest: #ff3b5c; /* hot pink/red */
+  /* Tier colors */
+  --c-medium:  #2bdc89;
+  --c-high:    #ffd54a;
+  --c-really:  #ff7a3d;
+  --c-hottest: #ff3b5c;
 
   --outline: rgba(255,255,255,0.18);
-  --outline2: rgba(0,0,0,0.65);
 }
 
-/* Pixel-ish font stack without downloads */
 body{
   margin:0;
   background: radial-gradient(1200px 800px at 30% 20%, #14161a 0%, var(--bg) 55%, #06070a 100%);
@@ -52,7 +48,7 @@ body{
   max-width: 95%;
   image-rendering: pixelated;
   z-index: 0;
-  filter: saturate(1.05) contrast(1.05);
+  filter: saturate(1.08) contrast(1.08);
 }
 
 /* =======================
@@ -65,10 +61,9 @@ body{
   display:flex;
   flex-direction:column;
   pointer-events:none;
-  z-index:1; /* above wing, below avatars */
+  z-index:1;
 }
 
-/* Stronger tint + subtle pixel stripes */
 .band{
   position:relative;
   display:flex;
@@ -78,12 +73,11 @@ body{
   text-transform: lowercase;
   letter-spacing: 0.6px;
 
-  /* adds texture */
   background-image:
     repeating-linear-gradient(
       0deg,
-      rgba(255,255,255,0.06) 0px,
-      rgba(255,255,255,0.06) 2px,
+      rgba(255,255,255,0.07) 0px,
+      rgba(255,255,255,0.07) 2px,
       rgba(0,0,0,0.00) 2px,
       rgba(0,0,0,0.00) 6px
     );
@@ -95,33 +89,69 @@ body{
   border-radius: 12px;
   border: 2px solid rgba(0,0,0,0.65);
   box-shadow: 0 2px 0 rgba(0,0,0,0.35);
-  color: rgba(255,255,255,0.9);
+  color: rgba(255,255,255,0.92);
   text-shadow: 1px 1px 0 rgba(0,0,0,0.65);
 }
 
-/* Heights: 2 / 2 / 3 / 3 wings = 20 / 20 / 30 / 30 */
-.band.medium  { height:20%; background-color: color-mix(in oklab, var(--c-medium) 22%, transparent); }
-.band.high    { height:20%; background-color: color-mix(in oklab, var(--c-high) 22%, transparent); }
-.band.really  { height:30%; background-color: color-mix(in oklab, var(--c-really) 22%, transparent); }
-.band.hottest { height:30%; background-color: color-mix(in oklab, var(--c-hottest) 22%, transparent); }
+/* Heights: 2 / 2 / 3 / 3 wings */
+.band.medium  { height:20%; background-color: rgba(43,220,137,0.22); }
+.band.high    { height:20%; background-color: rgba(255,213,74,0.22); }
+.band.really  { height:30%; background-color: rgba(255,122,61,0.22); }
+.band.hottest { height:30%; background-color: rgba(255,59,92,0.22); }
 
-/* Label pills match tier color */
-.band.medium span  { background: color-mix(in oklab, var(--c-medium) 55%, rgba(0,0,0,0.55)); }
-.band.high span    { background: color-mix(in oklab, var(--c-high) 55%, rgba(0,0,0,0.55)); }
-.band.really span  { background: color-mix(in oklab, var(--c-really) 55%, rgba(0,0,0,0.55)); }
-.band.hottest span { background: color-mix(in oklab, var(--c-hottest) 55%, rgba(0,0,0,0.55)); }
+.band.medium span  { background: rgba(43,220,137,0.50); }
+.band.high span    { background: rgba(255,213,74,0.50); }
+.band.really span  { background: rgba(255,122,61,0.50); }
+.band.hottest span { background: rgba(255,59,92,0.50); }
 
-/* Fallback for browsers that don't support color-mix */
-@supports not (color: color-mix(in oklab, white, black)) {
-  .band.medium  { background-color: rgba(43,220,137,0.18); }
-  .band.high    { background-color: rgba(255,213,74,0.18); }
-  .band.really  { background-color: rgba(255,122,61,0.18); }
-  .band.hottest { background-color: rgba(255,59,92,0.18); }
+/* =======================
+   LEVEL RULER (right side)
+   ======================= */
 
-  .band.medium span  { background: rgba(43,220,137,0.40); }
-  .band.high span    { background: rgba(255,213,74,0.40); }
-  .band.really span  { background: rgba(255,122,61,0.40); }
-  .band.hottest span { background: rgba(255,59,92,0.40); }
+.level-ruler{
+  position:absolute;
+  top: 5%;
+  bottom: 5%;
+  right: 14px;
+  width: 90px;
+  z-index: 2; /* above bands, below avatars is fine but doesn't matter */
+  pointer-events:none;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.6));
+}
+
+.level-tick{
+  position: relative;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  height: 10%;
+  color: rgba(255,255,255,0.85);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.7);
+}
+
+.level-tick::before{
+  content:"";
+  position:absolute;
+  left: 0;
+  right: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 2px dashed rgba(255,255,255,0.45);
+}
+
+.level-num{
+  background: rgba(0,0,0,0.45);
+  border: 2px solid rgba(0,0,0,0.65);
+  border-radius: 10px;
+  padding: 3px 8px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.35);
 }
 
 /* =======================
@@ -132,7 +162,7 @@ body{
   position:absolute;
   inset:0;
   pointer-events:none;
-  z-index:2;
+  z-index: 3;
 }
 
 .avatar{
@@ -161,21 +191,14 @@ body{
   display:block;
 }
 
-.avatar .initials{
-  font-weight: 900;
-  letter-spacing: 1px;
-  text-shadow: 1px 1px 0 rgba(0,0,0,0.7);
-  user-select:none;
-}
-
 /* =======================
-   SCANLINES (subtle)
+   SCANLINES
    ======================= */
 
 .scanlines{
   position:absolute;
   inset:0;
-  z-index:3;
+  z-index:4;
   pointer-events:none;
   opacity:0.10;
   background:
@@ -202,22 +225,21 @@ body{
 }
 
 h1{
-  margin:0 0 6px 0;
-  font-size: 34px;
-  letter-spacing: 1px;
-  text-shadow: 2px 2px 0 rgba(0,0,0,0.6);
-}
-
-.subtle{
-  color: var(--muted);
-  font-size: 13px;
+  margin:0;
+  font-size: 44px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow:
+    2px 2px 0 rgba(0,0,0,0.65),
+    0 0 14px rgba(255,255,255,0.12);
 }
 
 h2{
   margin: 12px 0 8px 0;
   font-size: 16px;
-  letter-spacing: 0.8px;
+  letter-spacing: 1px;
   text-transform: uppercase;
+  opacity: 0.95;
 }
 
 hr{
@@ -231,11 +253,6 @@ hr{
   align-items:center;
   gap:10px;
   margin: 8px 0;
-}
-
-.small{
-  font-size: 12px;
-  color: var(--muted);
 }
 
 button{
@@ -276,7 +293,37 @@ button.danger{
 }
 
 /* =======================
-   RANKING (tier colored)
+   DRINKS UI
+   ======================= */
+
+.rank-drinks{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:flex-start;
+  min-width: 140px; /* keeps pill aligned */
+}
+
+.drink-icon{
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.45));
+}
+
+.drink-btn{
+  padding: 8px 12px;
+}
+
+.drink-btn-icon{
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+  display:block;
+}
+
+/* =======================
+   RANKING (POP MORE)
    ======================= */
 
 .ranking .rank-row{
@@ -284,20 +331,23 @@ button.danger{
   align-items:center;
   gap:10px;
 
-  padding: 8px 10px;
-  margin: 6px 0;
+  padding: 10px 12px;
+  margin: 7px 0;
 
-  border: 2px solid rgba(255,255,255,0.10);
+  border: 2px solid rgba(255,255,255,0.12);
   border-radius: 12px;
 
-  box-shadow: 0 2px 0 rgba(0,0,0,0.35);
+  box-shadow:
+    0 3px 0 rgba(0,0,0,0.40),
+    0 0 14px rgba(255,255,255,0.06);
+
   background: rgba(255,255,255,0.03);
 }
 
 .ranking .rank-num{
   width: 28px;
   font-weight: 900;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .ranking .rank-name{
@@ -305,42 +355,47 @@ button.danger{
   font-weight: 900;
 }
 
+/* stronger pill with glow */
 .ranking .tier-pill{
   font-size: 12px;
   font-weight: 900;
   text-transform: lowercase;
 
-  padding: 5px 10px;
+  padding: 6px 12px;
   border-radius: 999px;
 
-  border: 2px solid rgba(0,0,0,0.65);
-  box-shadow: 0 2px 0 rgba(0,0,0,0.35);
+  border: 2px solid rgba(0,0,0,0.70);
+  box-shadow:
+    0 2px 0 rgba(0,0,0,0.35),
+    0 0 12px rgba(255,255,255,0.08);
 
-  color: rgba(255,255,255,0.92);
-  text-shadow: 1px 1px 0 rgba(0,0,0,0.65);
+  color: rgba(255,255,255,0.96);
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.70);
 }
 
-/* tier row background + pill color */
-.rank-row.medium  { background: color-mix(in oklab, var(--c-medium) 10%, rgba(255,255,255,0.03)); }
-.rank-row.high    { background: color-mix(in oklab, var(--c-high) 10%, rgba(255,255,255,0.03)); }
-.rank-row.really  { background: color-mix(in oklab, var(--c-really) 10%, rgba(255,255,255,0.03)); }
-.rank-row.hottest { background: color-mix(in oklab, var(--c-hottest) 10%, rgba(255,255,255,0.03)); }
-.rank-row.start   { background: rgba(255,255,255,0.03); }
-
-.tier-pill.medium  { background: color-mix(in oklab, var(--c-medium) 70%, rgba(0,0,0,0.55)); }
-.tier-pill.high    { background: color-mix(in oklab, var(--c-high) 70%, rgba(0,0,0,0.55)); }
-.tier-pill.really  { background: color-mix(in oklab, var(--c-really) 70%, rgba(0,0,0,0.55)); }
-.tier-pill.hottest { background: color-mix(in oklab, var(--c-hottest) 70%, rgba(0,0,0,0.55)); }
-.tier-pill.start   { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
-
-@supports not (color: color-mix(in oklab, white, black)) {
-  .rank-row.medium  { background: rgba(43,220,137,0.10); }
-  .rank-row.high    { background: rgba(255,213,74,0.10); }
-  .rank-row.really  { background: rgba(255,122,61,0.10); }
-  .rank-row.hottest { background: rgba(255,59,92,0.10); }
-
-  .tier-pill.medium  { background: rgba(43,220,137,0.45); }
-  .tier-pill.high    { background: rgba(255,213,74,0.45); }
-  .tier-pill.really  { background: rgba(255,122,61,0.45); }
-  .tier-pill.hottest { background: rgba(255,59,92,0.45); }
+/* tier row bg + pill color + outer glow */
+.rank-row.medium{
+  background: linear-gradient(90deg, rgba(43,220,137,0.22), rgba(255,255,255,0.03));
+  box-shadow: 0 3px 0 rgba(0,0,0,0.40), 0 0 18px rgba(43,220,137,0.18);
 }
+.rank-row.high{
+  background: linear-gradient(90deg, rgba(255,213,74,0.22), rgba(255,255,255,0.03));
+  box-shadow: 0 3px 0 rgba(0,0,0,0.40), 0 0 18px rgba(255,213,74,0.18);
+}
+.rank-row.really{
+  background: linear-gradient(90deg, rgba(255,122,61,0.22), rgba(255,255,255,0.03));
+  box-shadow: 0 3px 0 rgba(0,0,0,0.40), 0 0 18px rgba(255,122,61,0.18);
+}
+.rank-row.hottest{
+  background: linear-gradient(90deg, rgba(255,59,92,0.22), rgba(255,255,255,0.03));
+  box-shadow: 0 3px 0 rgba(0,0,0,0.40), 0 0 18px rgba(255,59,92,0.22);
+}
+.rank-row.start{
+  background: rgba(255,255,255,0.03);
+}
+
+.tier-pill.medium  { background: rgba(43,220,137,0.70);  box-shadow: 0 2px 0 rgba(0,0,0,0.35), 0 0 16px rgba(43,220,137,0.25); }
+.tier-pill.high    { background: rgba(255,213,74,0.70);  box-shadow: 0 2px 0 rgba(0,0,0,0.35), 0 0 16px rgba(255,213,74,0.25); }
+.tier-pill.really  { background: rgba(255,122,61,0.70);  box-shadow: 0 2px 0 rgba(0,0,0,0.35), 0 0 16px rgba(255,122,61,0.25); }
+.tier-pill.hottest { background: rgba(255,59,92,0.72);   box-shadow: 0 2px 0 rgba(0,0,0,0.35), 0 0 18px rgba(255,59,92,0.28); }
+.tier-pill.start   { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.88); }
