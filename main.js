@@ -184,15 +184,20 @@ function renderControls() {
   controls.innerHTML = "";
 
   players.forEach(p => {
-    const row = document.createElement("div");
-    row.className = "row";
+    const card = document.createElement("div");
+    card.className = "control-card";
 
-    const label = document.createElement("div");
-    label.className = "player-name";
-    label.innerHTML = `<strong>${p.name}</strong><div style="opacity:0.85;font-size:12px">level ${p.level}</div>`;
+     const name = document.createElement("div");
+    name.className = "control-name";
+    name.textContent = p.name;
+
+    const btnRow = document.createElement("div");
+    btnRow.className = "control-buttons";
 
     const plus = document.createElement("button");
-    plus.textContent = "+ wing";
+    plus.className = "btn-small";
+    plus.textContent = "+";
+    plus.title = "+ wing";
     plus.onclick = () => {
       p.level = clamp(p.level + 1, 0, MAX_LEVEL);
       save();
@@ -200,7 +205,9 @@ function renderControls() {
     };
 
     const minus = document.createElement("button");
+    minus.className = "btn-small";
     minus.textContent = "-";
+    minus.title = "- wing";
     minus.onclick = () => {
       p.level = clamp(p.level - 1, 0, MAX_LEVEL);
       save();
@@ -208,7 +215,7 @@ function renderControls() {
     };
 
     const drink = document.createElement("button");
-    drink.className = "drink-btn";
+    drink.className = "drink-btn btn-small";
     drink.title = "add drink";
     const drinkImg = document.createElement("img");
     drinkImg.src = DRINK_ICON_SRC;
@@ -221,11 +228,9 @@ function renderControls() {
       rerender();
     };
 
-    row.appendChild(label);
-    row.appendChild(plus);
-    row.appendChild(minus);
-    row.appendChild(drink);
-    controls.appendChild(row);
+    btnRow.append(plus, minus, drink);
+    card.append(name, btnRow);
+    controls.appendChild(card);
   });
 }
 
@@ -245,7 +250,10 @@ window.addEventListener("DOMContentLoaded", () => {
   rerender();
 
   $("reset").onclick = () => {
-    players.forEach(p => p.level = 0);
+    players.forEach(p => {
+        p.level = 0;
+        p.drinks = 0;
+    });
     save();
     rerender();
   };

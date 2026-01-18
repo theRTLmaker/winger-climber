@@ -399,3 +399,79 @@ button.danger{
 .tier-pill.really  { background: rgba(255,122,61,0.70);  box-shadow: 0 2px 0 rgba(0,0,0,0.35), 0 0 16px rgba(255,122,61,0.25); }
 .tier-pill.hottest { background: rgba(255,59,92,0.72);   box-shadow: 0 2px 0 rgba(0,0,0,0.35), 0 0 18px rgba(255,59,92,0.28); }
 .tier-pill.start   { background: rgba(255,255,255,0.14); color: rgba(255,255,255,0.88); }
+
+
+/* =======================
+   CONTROLS GRID (2 cards/row)
+   ======================= */
+
+.controls-grid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.control-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 8px;
+
+  border: 2px solid rgba(255,255,255,0.14);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.02)
+  );
+  box-shadow:
+    0 3px 0 rgba(0,0,0,0.45),
+    inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.control-name{
+  flex:1;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.65);
+}
+
+.control-buttons{
+  display:flex;
+  gap: 6px;
+  align-items:center;
+}
+
+/* Make small square-ish buttons for the grid */
+.btn-small{
+  padding: 8px 10px;
+  min-width: 44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Drink button should look like an icon button */
+.drink-btn{
+  padding: 8px 10px;
+  min-width: 44px; /* force same width as + / - */
+  max-width: 44px;
+}
+
+.drink-btn-icon{
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+  display:block;
+}
+
+/* Responsive: if panel gets narrow, go 1 card per row */
+@media (max-width: 1100px){
+  .controls-grid{
+    grid-template-columns: 1fr;
+  }
+}
