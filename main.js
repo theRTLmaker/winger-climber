@@ -22,7 +22,7 @@ const ANCHORS = [
   { x: 80, y: 16 }, // 10
 ];
 
-// Your players (matches your assets/faces/*.png filenames)
+// Your players (edit to match your folder)
 let players = [
   { id: 1,  name: "Francisco",  face: "assets/faces/francisco.png",  level: 0 },
   { id: 2,  name: "Margarida",  face: "assets/faces/margarida.png",  level: 0 },
@@ -31,7 +31,7 @@ let players = [
   { id: 5,  name: "Karina",     face: "assets/faces/karina.png",     level: 0 },
   { id: 6,  name: "Benoit",     face: "assets/faces/benoit.png",     level: 0 },
   { id: 7,  name: "Dave",       face: "assets/faces/dave.png",       level: 0 },
-  { id: 8,  name: "Stewart",    face: "assets/faces/stewart.png",   level: 0 },
+  { id: 8,  name: "Stewart",    face: "assets/faces/stewarth.png",   level: 0 },
   { id: 9,  name: "Sankeerth",  face: "assets/faces/sankeerth.png",  level: 0 },
   { id: 10, name: "Janice",     face: "assets/faces/janice.png",     level: 0 },
   { id: 11, name: "Javier",     face: "assets/faces/javier.png",     level: 0 },
@@ -54,9 +54,19 @@ function initials(name) {
   return (first + last).toUpperCase();
 }
 
+function tierForLevel(level) {
+  if (level <= 0) return "start";
+  return TIERS[clamp(level, 1, MAX_LEVEL) - 1];
+}
+
+function tierClass(tier) {
+  // convert "really high" to class "really"
+  if (tier === "really high") return "really";
+  return tier; // medium/high/hottest/start
+}
+
 function levelToPos(level) {
   if (level <= 0) {
-    // waiting area near bottom-left
     return { x: 10, y: 86, tier: "start" };
   }
   const i = clamp(level, 1, MAX_LEVEL) - 1;
@@ -76,8 +86,6 @@ function load() {
   if (!raw) return;
   try {
     const loaded = JSON.parse(raw);
-
-    // Merge by id so you can change names/faces in code without losing levels
     const byId = new Map(loaded.map(p => [p.id, p]));
     players = players.map(p => ({
       ...p,
@@ -104,7 +112,7 @@ function renderAvatars() {
     wrap.style.left = `${x}%`;
     wrap.style.top = `${y}%`;
 
-    // spread people slightly so ties don't overlap perfectly
+    // Spread people slightly so ties don't overlap perfectly
     const spread = (idx - (players.length - 1) / 2) * 10;
     wrap.style.marginLeft = `${spread}px`;
 
@@ -114,7 +122,6 @@ function renderAvatars() {
     img.src = p.face;
     img.alt = p.name;
 
-    // Fallback if image fails
     const fallback = document.createElement("div");
     fallback.className = "initials";
     fallback.textContent = initials(p.name);
@@ -134,12 +141,14 @@ function renderRanking() {
   const sorted = [...players].sort((a, b) => b.level - a.level);
 
   ranking.innerHTML = sorted.map((p, i) => {
-    const tier = levelToPos(p.level).tier;
+    const tier = tierForLevel(p.level); // medium/high/really high/hottest/start
+    const cls = tierClass(tier);        // medium/high/really/hottest/start
+
     return `
-      <div class="row">
-        <div style="width: 26px">${i + 1}.</div>
-        <div class="player-name">${p.name}</div>
-        <div class="small">${tier}</div>
+      <div class="rank-row ${cls}">
+        <div class="rank-num">${i + 1}.</div>
+        <div class="rank-name">${p.name}</div>
+        <div class="tier-pill ${cls}">${tier}</div>
       </div>
     `;
   }).join("");
@@ -191,20 +200,13 @@ function rerender() {
    ======================= */
 
 window.addEventListener("DOMContentLoaded", () => {
-  // This is a sanity signal: if you don't see this in console, main.js is not loading.
   console.log("Wing Ladder: main.js loaded");
+  load();
+  rerender();
 
-  try {
-    load();
+  $("reset").onclick = () => {
+    players.forEach(p => p.level = 0);
+    save();
     rerender();
-
-    $("reset").onclick = () => {
-      players.forEach(p => p.level = 0);
-      save();
-      rerender();
-    };
-  } catch (e) {
-    console.error(e);
-    alert("JS error. Open DevTools Console:\n\n" + e.message);
-  }
+  };
 });
